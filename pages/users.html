@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Users — VaultIQ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation"></aside>
+
+  <main>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle sidebar">☰</button>
+        <h2 class="page-heading">User Management</h2>
+      </div>
+      <div class="search-bar" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="userSearch" placeholder="Search users…" oninput="searchUsers(this)" aria-label="Search users">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-dot" aria-hidden="true"></span></button>
+        <div class="icon-btn icon-btn-avatar" role="button" aria-label="Account">AM</div>
+      </div>
+    </header>
+
+    <div id="notifOverlay" class="notif-overlay" role="dialog" aria-label="Notifications">
+      <div class="notif-panel">
+        <div class="notif-panel-header">
+          <p class="notif-panel-title">Notifications</p>
+          <button class="notif-clear-btn" id="clearNotifs">Mark all read</button>
+        </div>
+        <ul class="notif-list" role="list">
+          <li class="notif-item unread"><span class="notif-indicator unread" aria-hidden="true"></span><div class="notif-body"><p class="notif-msg">🚀 Revenue milestone — <strong>$2M</strong></p><time class="notif-time">2 minutes ago</time></div></li>
+          <li class="notif-item unread"><span class="notif-indicator unread" aria-hidden="true"></span><div class="notif-body"><p class="notif-msg">⚠️ Unusual transaction from #4821</p><time class="notif-time">18 minutes ago</time></div></li>
+          <li class="notif-item unread"><span class="notif-indicator unread" aria-hidden="true"></span><div class="notif-body"><p class="notif-msg">👤 New client <strong>Horizon Corp</strong> onboarded</p><time class="notif-time">1 hour ago</time></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <section class="page-intro fade-in" aria-label="Page introduction">
+        <div>
+          <h1>User Management</h1>
+          <p>Manage team members, roles and permissions.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary" onclick="openModal('inviteModal')">+ Invite User</button>
+        </div>
+      </section>
+
+      <!-- Stats -->
+      <section class="users-stats fade-in delay-1" aria-label="User statistics">
+        <div class="stat-card"><div class="stat-icon" style="background:var(--gold-dim);" aria-hidden="true">👥</div><div><div class="stat-val" data-count="24">0</div><p class="stat-lbl">Total Users</p></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:var(--green-dim);" aria-hidden="true">🟢</div><div><div class="stat-val text-green" data-count="8">0</div><p class="stat-lbl">Online Now</p></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:var(--blue-dim);" aria-hidden="true">🛡️</div><div><div class="stat-val" data-count="4">0</div><p class="stat-lbl">Admins</p></div></div>
+        <div class="stat-card"><div class="stat-icon" style="background:var(--red-dim);" aria-hidden="true">⏳</div><div><div class="stat-val" data-count="3">0</div><p class="stat-lbl">Pending Invites</p></div></div>
+      </section>
+
+      <!-- Table + Side panel -->
+      <div class="users-table-grid fade-in delay-2">
+
+        <div class="table-card">
+          <div class="table-header">
+            <h3 class="table-title">All Team Members</h3>
+            <div class="table-actions">
+              <select class="filter-select" onchange="filterByRole(this)" aria-label="Filter by role">
+                <option value="">All Roles</option>
+                <option>Admin</option><option>Manager</option><option>Analyst</option><option>Viewer</option>
+              </select>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table aria-label="Team members table">
+              <thead>
+                <tr>
+                  <th scope="col">User</th>
+                  <th scope="col">Role</th>
+                  <th scope="col" class="hide-mobile">Department</th>
+                  <th scope="col" class="hide-mobile">Last Active</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="usersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <aside class="side-panel fade-in delay-3" aria-label="Team insights">
+
+          <section>
+            <h3 class="panel-title">Role Distribution</h3>
+            <div style="display:flex; flex-direction:column; gap:12px; margin-top:14px;">
+              <div class="role-bar-item"><div class="role-bar-label"><span>Admin</span><span class="text-gold">4</span></div><div class="role-bar-track"><div class="role-bar-fill" style="width:17%; background:var(--gold);"></div></div></div>
+              <div class="role-bar-item"><div class="role-bar-label"><span>Manager</span><span class="text-blue">7</span></div><div class="role-bar-track"><div class="role-bar-fill" style="width:29%; background:var(--blue);"></div></div></div>
+              <div class="role-bar-item"><div class="role-bar-label"><span>Analyst</span><span class="text-green">9</span></div><div class="role-bar-track"><div class="role-bar-fill" style="width:38%; background:var(--green);"></div></div></div>
+              <div class="role-bar-item"><div class="role-bar-label"><span>Viewer</span><span class="text-2">4</span></div><div class="role-bar-track"><div class="role-bar-fill" style="width:17%; background:var(--muted);"></div></div></div>
+            </div>
+          </section>
+
+          <section>
+            <h3 class="panel-title">Online Now</h3>
+            <div style="display:flex; flex-direction:column; gap:10px; margin-top:12px;">
+              <div class="online-item"><span class="online-dot" aria-hidden="true"></span> Sarah Mitchell</div>
+              <div class="online-item"><span class="online-dot" aria-hidden="true"></span> James Okonkwo</div>
+              <div class="online-item"><span class="online-dot" aria-hidden="true"></span> Priya Sharma</div>
+              <div class="online-item"><span class="online-dot" aria-hidden="true"></span> Marcus Reid</div>
+              <div class="online-item"><span class="online-dot" aria-hidden="true"></span> Aisha Bello</div>
+            </div>
+          </section>
+
+          <section>
+            <h3 class="panel-title">Pending Invites</h3>
+            <div style="display:flex; flex-direction:column; gap:8px; margin-top:12px;">
+              <div style="display:flex; justify-content:space-between; font-size:12px;"><span>t.walker@example.com</span><span class="text-gold">Analyst</span></div>
+              <div style="display:flex; justify-content:space-between; font-size:12px;"><span>r.chen@example.com</span><span class="text-gold">Manager</span></div>
+              <div style="display:flex; justify-content:space-between; font-size:12px;"><span>n.patel@example.com</span><span class="text-gold">Viewer</span></div>
+            </div>
+          </section>
+
+        </aside>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- Invite Modal -->
+<div id="inviteModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="inviteTitle">
+  <div class="modal">
+    <h3 id="inviteTitle">Invite Team Member</h3>
+    <p class="modal-sub">Send an invitation to join VaultIQ.</p>
+    <div class="form-field">
+      <label class="form-label" for="inviteEmail">Email Address</label>
+      <input class="form-input" id="inviteEmail" type="email" placeholder="colleague@company.com">
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="inviteRole">Role</label>
+      <select class="form-input" id="inviteRole">
+        <option>Analyst</option><option>Manager</option><option>Admin</option><option>Viewer</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-primary" onclick="closeModal('inviteModal')">Send Invite</button>
+      <button class="btn btn-ghost" onclick="closeModal('inviteModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  buildNav('../');
+
+  const users = [
+    { name:'Sarah Mitchell', email:'s.mitchell@vaultiq.io', role:'admin',   dept:'Finance',     last:'Online',       status:'active',   av:'SM', color:'#d4a843' },
+    { name:'James Okonkwo',  email:'j.okonkwo@vaultiq.io',  role:'manager', dept:'Engineering', last:'Online',       status:'active',   av:'JO', color:'#60a5fa' },
+    { name:'Priya Sharma',   email:'p.sharma@vaultiq.io',   role:'analyst', dept:'Analytics',   last:'Online',       status:'active',   av:'PS', color:'#4ade80' },
+    { name:'Marcus Reid',    email:'m.reid@vaultiq.io',     role:'manager', dept:'Operations',  last:'Online',       status:'active',   av:'MR', color:'#f87171' },
+    { name:'Aisha Bello',    email:'a.bello@vaultiq.io',    role:'analyst', dept:'Finance',     last:'Online',       status:'active',   av:'AB', color:'#d4a843' },
+    { name:'Chen Wei',       email:'c.wei@vaultiq.io',      role:'admin',   dept:'IT',          last:'1 hr ago',     status:'active',   av:'CW', color:'#60a5fa' },
+    { name:'Natalie Ford',   email:'n.ford@vaultiq.io',     role:'analyst', dept:'Analytics',   last:'3 hrs ago',    status:'active',   av:'NF', color:'#4ade80' },
+    { name:'David Eze',      email:'d.eze@vaultiq.io',      role:'viewer',  dept:'Compliance',  last:'Yesterday',    status:'active',   av:'DE', color:'#f87171' },
+    { name:'Zoe Hanson',     email:'z.hanson@vaultiq.io',   role:'analyst', dept:'Finance',     last:'2 days ago',   status:'inactive', av:'ZH', color:'#d4a843' },
+    { name:'Omar Khalid',    email:'o.khalid@vaultiq.io',   role:'manager', dept:'Sales',       last:'3 days ago',   status:'active',   av:'OK', color:'#60a5fa' },
+    { name:'Lisa Park',      email:'l.park@vaultiq.io',     role:'analyst', dept:'Marketing',   last:'1 week ago',   status:'inactive', av:'LP', color:'#4ade80' },
+    { name:'Ryan Torres',    email:'r.torres@vaultiq.io',   role:'viewer',  dept:'HR',          last:'2 weeks ago',  status:'active',   av:'RT', color:'#f87171' },
+  ];
+
+  function renderUsers(data) {
+    document.getElementById('usersBody').innerHTML = data.map(u => `
+      <tr>
+        <td>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <div class="user-av-sm" style="background:${u.color};" aria-hidden="true">${u.av}</div>
+            <div>
+              <p class="td-primary" style="font-size:12.5px;">${u.name}</p>
+              <p style="font-size:11px; color:var(--muted);">${u.email}</p>
+            </div>
+          </div>
+        </td>
+        <td><span class="role-badge role-${u.role}">${u.role[0].toUpperCase()+u.role.slice(1)}</span></td>
+        <td class="td-muted hide-mobile">${u.dept}</td>
+        <td class="td-muted hide-mobile" style="font-size:11.5px;">${u.last}</td>
+        <td><span class="status-pill ${u.status}">${u.status[0].toUpperCase()+u.status.slice(1)}</span></td>
+        <td>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-ghost btn-sm">Edit</button>
+            <button class="btn btn-danger btn-sm">Remove</button>
+          </div>
+        </td>
+      </tr>`).join('');
+  }
+
+  renderUsers(users);
+
+  function searchUsers(input) {
+    const v = input.value.toLowerCase();
+    renderUsers(v ? users.filter(u =>
+      [u.name, u.email, u.role, u.dept].some(f => f.toLowerCase().includes(v))
+    ) : users);
+  }
+
+  function filterByRole(sel) {
+    const v = sel.value.toLowerCase();
+    renderUsers(v ? users.filter(u => u.role === v) : users);
+  }
+</script>
+</body>
+</html>

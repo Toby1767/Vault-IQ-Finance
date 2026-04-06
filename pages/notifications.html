@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — VaultIQ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation"></aside>
+
+  <main>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle sidebar">☰</button>
+        <h2 class="page-heading">Notifications</h2>
+      </div>
+      <div class="search-bar" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" placeholder="Search…" aria-label="Search">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-dot" aria-hidden="true"></span></button>
+        <div class="icon-btn icon-btn-avatar" role="button" aria-label="Account">AM</div>
+      </div>
+    </header>
+
+    <div id="notifOverlay" class="notif-overlay" role="dialog" aria-label="Notifications">
+      <div class="notif-panel">
+        <div class="notif-panel-header">
+          <p class="notif-panel-title">Notifications</p>
+          <button class="notif-clear-btn" id="clearNotifs">Mark all read</button>
+        </div>
+        <ul class="notif-list" role="list">
+          <li class="notif-item unread"><span class="notif-indicator unread" aria-hidden="true"></span><div class="notif-body"><p class="notif-msg">🚀 Revenue milestone reached</p><time class="notif-time">2 minutes ago</time></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <section class="page-intro fade-in" aria-label="Page introduction">
+        <div>
+          <h1>Notifications</h1>
+          <p>Stay updated on all financial activity.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost" onclick="markAllRead()">Mark all as read</button>
+        </div>
+      </section>
+
+      <!-- Filter tabs -->
+      <div class="filter-row fade-in delay-1" role="group" aria-label="Filter notifications">
+        <button class="btn btn-primary btn-sm" onclick="setFilter(this,'all')">All (8)</button>
+        <button class="btn btn-ghost  btn-sm" onclick="setFilter(this,'unread')">Unread (3)</button>
+        <button class="btn btn-ghost  btn-sm" onclick="setFilter(this,'revenue')">Revenue</button>
+        <button class="btn btn-ghost  btn-sm" onclick="setFilter(this,'security')">Security</button>
+        <button class="btn btn-ghost  btn-sm" onclick="setFilter(this,'system')">System</button>
+      </div>
+
+      <!-- Full notification list -->
+      <ul id="notifFullList" style="list-style:none;" aria-label="Notification feed">
+
+        <li class="notif-full-item unread" data-category="revenue">
+          <div class="notif-full-icon" style="background:var(--green-dim);" aria-hidden="true">🚀</div>
+          <div style="flex:1; min-width:0;">
+            <p class="notif-full-msg">Revenue milestone reached — <strong>$2M this quarter</strong></p>
+            <time class="notif-full-time">2 minutes ago</time>
+          </div>
+          <span class="notif-tag">Revenue</span>
+        </li>
+
+        <li class="notif-full-item unread" data-category="security">
+          <div class="notif-full-icon" style="background:var(--red-dim);" aria-hidden="true">⚠️</div>
+          <div style="flex:1; min-width:0;">
+            <p class="notif-full-msg">Unusual transaction detected from account <strong>#4821</strong> — requires review</p>
+            <time class="notif-full-time">18 minutes ago</time>
+          </div>
+          <span class="notif-tag danger">Security</span>
+        </li>
+
+        <li class="notif-full-item unread" data-category="client">
+          <div class="notif-full-icon" style="background:var(--blue-dim);" aria-hidden="true">👤</div>
+          <div style="flex:1; min-width:0;">
+            <p class="notif-full-msg">New enterprise client <strong>Horizon Corp</strong> successfully onboarded</p>
+            <time class="notif-full-time">1 hour ago</time>
+          </div>
+          <span class="notif-tag info">Client</span>
+        </li>
+
+        <li class="notif-full-item" data-category="report">
+          <div class="notif-full-icon" style="background:var(--surface2);" aria-hidden="true">📊</div>
+          <div style="flex:1; min-width:0;">
+            <p class="notif-full-msg">Monthly report for <strong>November 2024</strong> is ready to download</p>
+            <time class="notif-full-time">Yesterday, 4:30 PM</time>
+          </div>
+          <span class="notif-tag">Report</span>
+        </li>
+
+        <li class="notif-full-item" data-category="revenue">
+          <div class="notif-full-icon" style="background:var(--green-dim);" aria-hidden="true">✅</div>
+          <div style="flex:1; min-width:0;">
+            <p class="notif-full-msg">Payroll for <strong>December</strong> completed — 24 employees processed</p>
+            <time class="notif-full-time">2 days ago</time>
+          </div>
+          <span class="notif-tag">HR</span>
+        </li>
+
+        <li class="notif-full-item" data-category="revenue">
+          <div class="notif-full-icon" style="background:var(--gold-dim);" aria-hidden="true">💰</div>
+          <div style="flex:1; min-width:0;">
+            <p class="notif-full-msg">Invoice <strong>#1048</strong> from Horizon Corp — $48,000 received</p>
+            <time class="notif-full-time">3 days ago</time>
+          </div>
+          <span class="notif-tag">Revenue</span>
+        </li>
+
+        <li class="notif-full-item" data-category="system">
+          <div class="notif-full-icon" style="background:var(--surface2);" aria-hidden="true">🔄</div>
+          <div style="flex:1; min-width:0;">
+            <p class="notif-full-msg">System maintenance completed — all services running normally</p>
+            <time class="notif-full-time">4 days ago</time>
+          </div>
+          <span class="notif-tag neutral">System</span>
+        </li>
+
+        <li class="notif-full-item" data-category="security">
+          <div class="notif-full-icon" style="background:var(--red-dim);" aria-hidden="true">❌</div>
+          <div style="flex:1; min-width:0;">
+            <p class="notif-full-msg">Failed payment from <strong>account #3204</strong> — $22,400 transaction declined</p>
+            <time class="notif-full-time">5 days ago</time>
+          </div>
+          <span class="notif-tag danger">Alert</span>
+        </li>
+
+      </ul>
+
+    </div>
+  </main>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  buildNav('../');
+
+  function markAllRead() {
+    document.querySelectorAll('.notif-full-item.unread').forEach(el => el.classList.remove('unread'));
+    const dot = document.querySelector('.notif-dot');
+    if (dot) dot.style.display = 'none';
+  }
+
+  function setFilter(btn, category) {
+    // Update active button style
+    btn.closest('.filter-row').querySelectorAll('.btn').forEach(b => {
+      b.classList.remove('btn-primary');
+      b.classList.add('btn-ghost');
+    });
+    btn.classList.remove('btn-ghost');
+    btn.classList.add('btn-primary');
+
+    const items = document.querySelectorAll('#notifFullList .notif-full-item');
+    items.forEach(item => {
+      if (category === 'all') {
+        item.style.display = '';
+      } else if (category === 'unread') {
+        item.style.display = item.classList.contains('unread') ? '' : 'none';
+      } else {
+        item.style.display = item.dataset.category === category ? '' : 'none';
+      }
+    });
+  }
+</script>
+</body>
+</html>

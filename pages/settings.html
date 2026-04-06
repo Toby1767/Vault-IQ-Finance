@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — VaultIQ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation"></aside>
+
+  <main>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle sidebar">☰</button>
+        <h2 class="page-heading">Settings</h2>
+      </div>
+      <div class="search-bar" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" placeholder="Search settings…" aria-label="Search settings">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-dot" aria-hidden="true"></span></button>
+        <div class="icon-btn icon-btn-avatar" role="button" aria-label="Account">AM</div>
+      </div>
+    </header>
+
+    <div id="notifOverlay" class="notif-overlay" role="dialog" aria-label="Notifications">
+      <div class="notif-panel">
+        <div class="notif-panel-header">
+          <p class="notif-panel-title">Notifications</p>
+          <button class="notif-clear-btn" id="clearNotifs">Mark all read</button>
+        </div>
+        <ul class="notif-list" role="list">
+          <li class="notif-item unread"><span class="notif-indicator unread" aria-hidden="true"></span><div class="notif-body"><p class="notif-msg">🚀 Revenue milestone reached</p><time class="notif-time">2 minutes ago</time></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <section class="page-intro fade-in" aria-label="Page introduction">
+        <div>
+          <h1>Settings</h1>
+          <p>Manage your account, preferences and security.</p>
+        </div>
+      </section>
+
+      <div class="settings-layout fade-in delay-1">
+
+        <!-- Settings navigation -->
+        <nav class="settings-nav" aria-label="Settings sections">
+          <button class="settings-nav-item active" data-tab="profile"        onclick="initSettingsTabs()">👤 Profile</button>
+          <button class="settings-nav-item"         data-tab="security"      onclick="initSettingsTabs()">🔐 Security</button>
+          <button class="settings-nav-item"         data-tab="notifications" onclick="initSettingsTabs()">🔔 Notifications</button>
+          <button class="settings-nav-item"         data-tab="billing"       onclick="initSettingsTabs()">💳 Billing</button>
+          <button class="settings-nav-item"         data-tab="api"           onclick="initSettingsTabs()">🔑 API Keys</button>
+        </nav>
+
+        <!-- Settings panels -->
+        <div class="settings-panel">
+
+          <!-- Profile Tab -->
+          <section id="tab-profile" aria-labelledby="tab-profile-label">
+
+            <div class="settings-section">
+              <h3 class="settings-section-title" id="tab-profile-label">Profile Information</h3>
+              <p class="settings-section-sub">Update your name, email and personal details.</p>
+
+              <div style="display:flex; align-items:center; gap:16px; margin-bottom:24px;">
+                <div style="width:64px; height:64px; border-radius:50%; background:var(--gold); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:var(--bg); flex-shrink:0;" aria-hidden="true">AM</div>
+                <div>
+                  <button class="btn btn-primary btn-sm" style="margin-bottom:6px;">Change Avatar</button>
+                  <p style="font-size:11px; color:var(--muted);">JPG, PNG or GIF. Max 2MB.</p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="form-label" for="fullName">Full Name</label>
+                  <input class="form-input" id="fullName" type="text" value="Alex Morgan">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="displayName">Display Name</label>
+                  <input class="form-input" id="displayName" type="text" value="Alex M.">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-field">
+                  <label class="form-label" for="email">Email Address</label>
+                  <input class="form-input" id="email" type="email" value="alex.morgan@vaultiq.io">
+                </div>
+                <div class="form-field">
+                  <label class="form-label" for="location">Location</label>
+                  <input class="form-input" id="location" type="text" value="New York, USA">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label class="form-label" for="role">Role</label>
+                <input class="form-input" id="role" type="text" value="Admin · Finance Operations" readonly>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:12px; margin-top:4px;">
+                <button class="btn btn-primary" onclick="showSavedFeedback()">Save Changes</button>
+                <span id="savedMsg" hidden style="font-size:12px; color:var(--green);">✓ Saved!</span>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Security Tab -->
+          <section id="tab-security" hidden aria-labelledby="tab-security-label">
+
+            <div class="settings-section">
+              <h3 class="settings-section-title" id="tab-security-label">Change Password</h3>
+              <p class="settings-section-sub">Use a strong password of at least 12 characters.</p>
+              <div class="form-field"><label class="form-label" for="currentPw">Current Password</label><input class="form-input" id="currentPw" type="password" placeholder="••••••••"></div>
+              <div class="form-field"><label class="form-label" for="newPw">New Password</label><input class="form-input" id="newPw" type="password" placeholder="••••••••"></div>
+              <div class="form-field"><label class="form-label" for="confirmPw">Confirm Password</label><input class="form-input" id="confirmPw" type="password" placeholder="••••••••"></div>
+              <button class="btn btn-primary">Update Password</button>
+            </div>
+
+            <div class="settings-section">
+              <h3 class="settings-section-title">Two-Factor Authentication</h3>
+              <p class="settings-section-sub">Add an extra layer of security to your account.</p>
+              <div class="toggle-row">
+                <div><p class="toggle-info-title">Authenticator App</p><p class="toggle-info-sub">Use Google Authenticator or similar</p></div>
+                <label class="toggle" aria-label="Toggle authenticator app"><input type="checkbox" checked><span class="toggle-track"></span></label>
+              </div>
+              <div class="toggle-row">
+                <div><p class="toggle-info-title">SMS Verification</p><p class="toggle-info-sub">Receive codes via text message</p></div>
+                <label class="toggle" aria-label="Toggle SMS verification"><input type="checkbox"><span class="toggle-track"></span></label>
+              </div>
+            </div>
+
+          </section>
+
+          <!-- Notifications Tab -->
+          <section id="tab-notifications" hidden aria-labelledby="tab-notif-label">
+
+            <div class="settings-section">
+              <h3 class="settings-section-title" id="tab-notif-label">Notification Preferences</h3>
+              <p class="settings-section-sub">Choose what you want to be notified about.</p>
+              <div class="toggle-row"><div><p class="toggle-info-title">Revenue Milestones</p><p class="toggle-info-sub">Alert when revenue targets are reached</p></div><label class="toggle" aria-label="Toggle revenue milestones"><input type="checkbox" checked><span class="toggle-track"></span></label></div>
+              <div class="toggle-row"><div><p class="toggle-info-title">Unusual Transactions</p><p class="toggle-info-sub">Alert on suspicious financial activity</p></div><label class="toggle" aria-label="Toggle unusual transactions"><input type="checkbox" checked><span class="toggle-track"></span></label></div>
+              <div class="toggle-row"><div><p class="toggle-info-title">New Client Onboarding</p><p class="toggle-info-sub">Notify when new clients are added</p></div><label class="toggle" aria-label="Toggle client onboarding"><input type="checkbox" checked><span class="toggle-track"></span></label></div>
+              <div class="toggle-row"><div><p class="toggle-info-title">Report Generation</p><p class="toggle-info-sub">Notify when scheduled reports are ready</p></div><label class="toggle" aria-label="Toggle report generation"><input type="checkbox"><span class="toggle-track"></span></label></div>
+              <div class="toggle-row"><div><p class="toggle-info-title">Weekly Summary Email</p><p class="toggle-info-sub">Receive a weekly digest every Monday</p></div><label class="toggle" aria-label="Toggle weekly summary"><input type="checkbox" checked><span class="toggle-track"></span></label></div>
+            </div>
+
+          </section>
+
+          <!-- Billing Tab -->
+          <section id="tab-billing" hidden aria-labelledby="tab-billing-label">
+
+            <div class="settings-section">
+              <h3 class="settings-section-title" id="tab-billing-label">Current Plan</h3>
+              <p class="settings-section-sub">You are on the <strong class="text-gold">Enterprise</strong> plan.</p>
+              <div style="background:var(--bg3); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:16px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                  <div>
+                    <p style="font-size:15px; font-weight:800; color:var(--gold);">Enterprise Plan</p>
+                    <p style="font-size:12px; color:var(--text2); margin-top:4px;">Unlimited users · Priority support · Advanced analytics</p>
+                  </div>
+                  <div style="font-size:22px; font-weight:800;" class="mono">$499<span style="font-size:12px; color:var(--text2);">/mo</span></div>
+                </div>
+              </div>
+              <button class="btn btn-ghost">Manage Plan</button>
+            </div>
+
+          </section>
+
+          <!-- API Keys Tab -->
+          <section id="tab-api" hidden aria-labelledby="tab-api-label">
+
+            <div class="settings-section">
+              <h3 class="settings-section-title" id="tab-api-label">API Keys</h3>
+              <p class="settings-section-sub">Use these keys to access the VaultIQ API programmatically.</p>
+              <div class="form-field">
+                <label class="form-label" for="liveKey">Live Key</label>
+                <div style="display:flex; gap:8px;">
+                  <input class="form-input mono" id="liveKey" style="font-size:12px;" value="viq_live_••••••••••••••••••••••••" readonly>
+                  <button class="btn btn-ghost">Copy</button>
+                </div>
+              </div>
+              <div class="form-field">
+                <label class="form-label" for="testKey">Test Key</label>
+                <div style="display:flex; gap:8px;">
+                  <input class="form-input mono" id="testKey" style="font-size:12px;" value="viq_test_••••••••••••••••••••••••" readonly>
+                  <button class="btn btn-ghost">Copy</button>
+                </div>
+              </div>
+              <button class="btn btn-primary">Generate New Key</button>
+            </div>
+
+          </section>
+
+        </div><!-- /settings-panel -->
+      </div><!-- /settings-layout -->
+
+    </div>
+  </main>
+</div>
+
+<script src="../js/main.js"></script>
+<script>buildNav('../');</script>
+</body>
+</html>

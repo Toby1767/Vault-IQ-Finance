@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transactions — VaultIQ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation"></aside>
+
+  <main>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle sidebar">☰</button>
+        <h2 class="page-heading">Transactions</h2>
+      </div>
+      <div class="search-bar" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" id="topbarSearch" placeholder="Search transactions…" aria-label="Search transactions">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-dot" aria-hidden="true"></span></button>
+        <div class="icon-btn icon-btn-avatar" role="button" aria-label="Account">AM</div>
+      </div>
+    </header>
+
+    <div id="notifOverlay" class="notif-overlay" role="dialog" aria-label="Notifications">
+      <div class="notif-panel">
+        <div class="notif-panel-header">
+          <p class="notif-panel-title">Notifications</p>
+          <button class="notif-clear-btn" id="clearNotifs">Mark all read</button>
+        </div>
+        <ul class="notif-list" role="list">
+          <li class="notif-item unread"><span class="notif-indicator unread" aria-hidden="true"></span><div class="notif-body"><p class="notif-msg">🚀 Revenue milestone — <strong>$2M</strong> this quarter</p><time class="notif-time">2 minutes ago</time></div></li>
+          <li class="notif-item unread"><span class="notif-indicator unread" aria-hidden="true"></span><div class="notif-body"><p class="notif-msg">⚠️ Unusual transaction from account #4821</p><time class="notif-time">18 minutes ago</time></div></li>
+          <li class="notif-item unread"><span class="notif-indicator unread" aria-hidden="true"></span><div class="notif-body"><p class="notif-msg">👤 New client <strong>Horizon Corp</strong> onboarded</p><time class="notif-time">1 hour ago</time></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <section class="page-intro fade-in" aria-label="Page introduction">
+        <div>
+          <h1>Transactions</h1>
+          <p>All financial transactions — December 2024</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-ghost">⬇ Export CSV</button>
+          <button class="btn btn-primary">+ New Transaction</button>
+        </div>
+      </section>
+
+      <!-- Summary strip -->
+      <section class="summary-strip fade-in delay-1" aria-label="Transaction summary">
+        <div class="summary-card">
+          <p class="summary-label">Total In</p>
+          <div class="summary-val text-green" data-count="847329" data-prefix="$">$0</div>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Total Out</p>
+          <div class="summary-val text-red" data-count="312840" data-prefix="$">$0</div>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Net Flow</p>
+          <div class="summary-val text-gold" data-count="534489" data-prefix="$">$0</div>
+        </div>
+        <div class="summary-card">
+          <p class="summary-label">Transactions</p>
+          <div class="summary-val" data-count="284">0</div>
+        </div>
+      </section>
+
+      <!-- Filters -->
+      <div class="filter-row fade-in delay-2">
+        <select class="filter-select" onchange="filterTable(this,'status')" aria-label="Filter by status">
+          <option value="">All Status</option>
+          <option>Completed</option><option>Pending</option><option>Processing</option><option>Failed</option>
+        </select>
+        <select class="filter-select" onchange="filterTable(this,'type')" aria-label="Filter by type">
+          <option value="">All Types</option>
+          <option>Income</option><option>Expense</option>
+        </select>
+        <select class="filter-select" aria-label="Filter by date range">
+          <option>This Month</option><option>Last Month</option><option>Last 3 Months</option><option>This Year</option>
+        </select>
+        <span style="font-size:12px; color:var(--text2); margin-left:auto;">Showing 20 of 284</span>
+      </div>
+
+      <!-- Table -->
+      <div class="table-card fade-in delay-3">
+        <div class="table-header">
+          <h3 class="table-title">All Transactions</h3>
+          <div class="table-actions">
+            <input type="text" class="table-search" id="tableSearch" placeholder="🔍 Search…" oninput="searchTable(this)" aria-label="Search table">
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table aria-label="Transactions table">
+            <thead>
+              <tr>
+                <th scope="col">Transaction ID</th>
+                <th scope="col">Description</th>
+                <th scope="col" class="hide-mobile">Category</th>
+                <th scope="col">Date</th>
+                <th scope="col" class="hide-mobile">Method</th>
+                <th scope="col">Amount</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="txBody"></tbody>
+          </table>
+        </div>
+        <nav class="pagination" aria-label="Pagination">
+          <p class="pagination-info">Showing 1–20 of 284 transactions</p>
+          <div class="pagination-btns" role="group" aria-label="Page navigation">
+            <button class="page-btn" aria-label="Previous page">‹</button>
+            <button class="page-btn active" aria-current="page">1</button>
+            <button class="page-btn">2</button>
+            <button class="page-btn">3</button>
+            <button class="page-btn" aria-label="More pages">...</button>
+            <button class="page-btn">15</button>
+            <button class="page-btn" aria-label="Next page">›</button>
+          </div>
+        </nav>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../js/main.js"></script>
+<script>
+  buildNav('../');
+
+  const transactions = [
+    { id:'TXN-4821', desc:'Horizon Corp — Invoice #1048',    cat:'Enterprise', date:'Dec 15, 2024', method:'Wire Transfer',  amount:'+$48,000',  status:'completed'  },
+    { id:'TXN-4820', desc:'AWS Infrastructure — Dec',        cat:'Operations', date:'Dec 15, 2024', method:'Auto Debit',     amount:'-$12,340',  status:'completed'  },
+    { id:'TXN-4819', desc:'Nexus Partners — Retainer',       cat:'Consulting', date:'Dec 14, 2024', method:'Wire Transfer',  amount:'+$22,500',  status:'completed'  },
+    { id:'TXN-4818', desc:'Payroll — Engineering Team',      cat:'HR',         date:'Dec 14, 2024', method:'ACH Batch',      amount:'-$89,200',  status:'completed'  },
+    { id:'TXN-4817', desc:'SaaS Subscriptions — Batch',      cat:'Product',    date:'Dec 13, 2024', method:'Stripe',         amount:'+$31,750',  status:'completed'  },
+    { id:'TXN-4816', desc:'Stellar Dynamics — Q4 Deal',      cat:'Enterprise', date:'Dec 12, 2024', method:'Wire Transfer',  amount:'+$144,000', status:'pending'    },
+    { id:'TXN-4815', desc:'Office Lease — December',         cat:'Operations', date:'Dec 12, 2024', method:'Auto Debit',     amount:'-$18,500',  status:'completed'  },
+    { id:'TXN-4814', desc:'Apex Fintech — Consulting',       cat:'Consulting', date:'Dec 11, 2024', method:'Wire Transfer',  amount:'+$45,000',  status:'processing' },
+    { id:'TXN-4813', desc:'Software Licenses — Adobe',       cat:'Operations', date:'Dec 11, 2024', method:'Credit Card',    amount:'-$4,200',   status:'completed'  },
+    { id:'TXN-4812', desc:'ClearBridge Ltd — Monthly',       cat:'Enterprise', date:'Dec 10, 2024', method:'Wire Transfer',  amount:'+$82,000',  status:'completed'  },
+    { id:'TXN-4811', desc:'Marketing — Google Ads',          cat:'Marketing',  date:'Dec 10, 2024', method:'Credit Card',    amount:'-$8,750',   status:'completed'  },
+    { id:'TXN-4810', desc:'Vortex Capital — Invoice',        cat:'Consulting', date:'Dec 09, 2024', method:'Wire Transfer',  amount:'+$59,000',  status:'completed'  },
+    { id:'TXN-4809', desc:'Server Costs — DigitalOcean',     cat:'Operations', date:'Dec 09, 2024', method:'Auto Debit',     amount:'-$3,840',   status:'completed'  },
+    { id:'TXN-4808', desc:'Freelancer Payments — Nov',       cat:'HR',         date:'Dec 08, 2024', method:'PayPal Batch',   amount:'-$22,400',  status:'failed'     },
+    { id:'TXN-4807', desc:'Luminary Group — Retainer',       cat:'Enterprise', date:'Dec 08, 2024', method:'Wire Transfer',  amount:'+$67,500',  status:'completed'  },
+    { id:'TXN-4806', desc:'Travel & Expenses — Nov',         cat:'Operations', date:'Dec 07, 2024', method:'Expense Report', amount:'-$6,120',   status:'completed'  },
+    { id:'TXN-4805', desc:'Pinnacle Tech — Project Fee',     cat:'Consulting', date:'Dec 06, 2024', method:'Wire Transfer',  amount:'+$38,000',  status:'pending'    },
+    { id:'TXN-4804', desc:'Insurance Premium — Annual',      cat:'Operations', date:'Dec 05, 2024', method:'Auto Debit',     amount:'-$14,900',  status:'completed'  },
+    { id:'TXN-4803', desc:'Summit Holdings — Invoice',       cat:'Enterprise', date:'Dec 04, 2024', method:'Wire Transfer',  amount:'+$92,000',  status:'completed'  },
+    { id:'TXN-4802', desc:'Legal Retainer — Dec',            cat:'Legal',      date:'Dec 03, 2024', method:'Wire Transfer',  amount:'-$9,500',   status:'processing' },
+  ];
+
+  function renderTable(data) {
+    document.getElementById('txBody').innerHTML = data.map(tx => `
+      <tr>
+        <td class="td-mono text-muted">${tx.id}</td>
+        <td class="td-primary">${tx.desc}</td>
+        <td class="td-muted hide-mobile">${tx.cat}</td>
+        <td class="td-muted">${tx.date}</td>
+        <td class="td-muted hide-mobile">${tx.method}</td>
+        <td class="td-mono ${tx.amount.startsWith('+') ? 'text-green' : 'text-red'}">${tx.amount}</td>
+        <td><span class="status-pill ${tx.status}">${tx.status[0].toUpperCase()+tx.status.slice(1)}</span></td>
+      </tr>`).join('');
+  }
+
+  renderTable(transactions);
+
+  function searchTable(input) {
+    const v = input.value.toLowerCase();
+    renderTable(v ? transactions.filter(tx => Object.values(tx).some(val => val.toLowerCase().includes(v))) : transactions);
+  }
+
+  function filterTable(sel, field) {
+    const v = sel.value.toLowerCase();
+    renderTable(v ? transactions.filter(tx => {
+      if (field === 'status') return tx.status === v;
+      if (field === 'type')   return v === 'income' ? tx.amount.startsWith('+') : tx.amount.startsWith('-');
+      return true;
+    }) : transactions);
+  }
+</script>
+</body>
+</html>

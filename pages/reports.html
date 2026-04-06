@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports — VaultIQ</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <div id="sidebarOverlay" class="sidebar-overlay" aria-hidden="true"></div>
+  <aside id="sidebar" class="sidebar" aria-label="Sidebar navigation"></aside>
+
+  <main>
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle sidebar">☰</button>
+        <h2 class="page-heading">Reports</h2>
+      </div>
+      <div class="search-bar" role="search">
+        <span aria-hidden="true">🔍</span>
+        <input type="search" placeholder="Search reports…" aria-label="Search reports">
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="notifBtn" aria-label="Notifications">🔔<span class="notif-dot" aria-hidden="true"></span></button>
+        <div class="icon-btn icon-btn-avatar" role="button" aria-label="Account">AM</div>
+      </div>
+    </header>
+
+    <div id="notifOverlay" class="notif-overlay" role="dialog" aria-label="Notifications">
+      <div class="notif-panel">
+        <div class="notif-panel-header">
+          <p class="notif-panel-title">Notifications</p>
+          <button class="notif-clear-btn" id="clearNotifs">Mark all read</button>
+        </div>
+        <ul class="notif-list" role="list">
+          <li class="notif-item unread"><span class="notif-indicator unread" aria-hidden="true"></span><div class="notif-body"><p class="notif-msg">🚀 Revenue milestone reached</p><time class="notif-time">2 minutes ago</time></div></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="page-content">
+
+      <section class="page-intro fade-in" aria-label="Page introduction">
+        <div>
+          <h1>Reports</h1>
+          <p>Generate, schedule and download financial reports.</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn btn-primary">+ New Report</button>
+        </div>
+      </section>
+
+      <!-- Report cards -->
+      <section class="reports-grid fade-in delay-1" aria-label="Available reports">
+
+        <article class="report-card">
+          <div class="report-icon" aria-hidden="true">📊</div>
+          <h3 class="report-name">Monthly P&amp;L Statement</h3>
+          <p class="report-desc">Full profit &amp; loss breakdown with revenue, expenses and net income for any period.</p>
+          <div class="report-meta"><span>Last: Dec 1</span><button class="btn btn-primary btn-sm">Download</button></div>
+        </article>
+
+        <article class="report-card">
+          <div class="report-icon" aria-hidden="true">💰</div>
+          <h3 class="report-name">Revenue Report</h3>
+          <p class="report-desc">Detailed revenue analysis by channel, client, and product line with trend charts.</p>
+          <div class="report-meta"><span>Last: Dec 5</span><button class="btn btn-primary btn-sm">Download</button></div>
+        </article>
+
+        <article class="report-card">
+          <div class="report-icon" aria-hidden="true">💸</div>
+          <h3 class="report-name">Expense Analysis</h3>
+          <p class="report-desc">Line-by-line expense breakdown by department and category with budget variance.</p>
+          <div class="report-meta"><span>Last: Dec 8</span><button class="btn btn-primary btn-sm">Download</button></div>
+        </article>
+
+        <article class="report-card">
+          <div class="report-icon" aria-hidden="true">📈</div>
+          <h3 class="report-name">Cash Flow Statement</h3>
+          <p class="report-desc">Operating, investing and financing cash flows with 12-month projection.</p>
+          <div class="report-meta"><span>Last: Nov 30</span><button class="btn btn-primary btn-sm">Download</button></div>
+        </article>
+
+        <article class="report-card">
+          <div class="report-icon" aria-hidden="true">👥</div>
+          <h3 class="report-name">Client Revenue Report</h3>
+          <p class="report-desc">Revenue contribution per client, retention rates, and lifetime value metrics.</p>
+          <div class="report-meta"><span>Last: Dec 10</span><button class="btn btn-primary btn-sm">Download</button></div>
+        </article>
+
+        <article class="report-card">
+          <div class="report-icon" aria-hidden="true">🎯</div>
+          <h3 class="report-name">Q4 Executive Summary</h3>
+          <p class="report-desc">Board-ready executive summary with KPIs, highlights and strategic outlook.</p>
+          <div class="report-meta"><span>Last: Dec 12</span><button class="btn btn-primary btn-sm">Download</button></div>
+        </article>
+
+      </section>
+
+      <!-- Recent reports table -->
+      <div class="table-card fade-in delay-2">
+        <div class="table-header">
+          <h3 class="table-title">Recent Reports</h3>
+        </div>
+        <div style="overflow-x:auto;">
+          <table aria-label="Recent reports">
+            <thead>
+              <tr>
+                <th scope="col">Report Name</th>
+                <th scope="col">Type</th>
+                <th scope="col" class="hide-mobile">Period</th>
+                <th scope="col" class="hide-mobile">Generated By</th>
+                <th scope="col">Date</th>
+                <th scope="col">Size</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="td-primary">Q4 2024 Executive Summary</td>
+                <td class="td-muted">PDF</td>
+                <td class="td-muted hide-mobile">Oct–Dec 2024</td>
+                <td class="td-muted hide-mobile">Alex M.</td>
+                <td class="td-muted">Dec 12, 2024</td>
+                <td class="td-mono">2.4 MB</td>
+                <td><button class="btn btn-ghost btn-sm">⬇ Download</button></td>
+              </tr>
+              <tr>
+                <td class="td-primary">November Revenue Report</td>
+                <td class="td-muted">XLSX</td>
+                <td class="td-muted hide-mobile">Nov 2024</td>
+                <td class="td-muted hide-mobile">Sarah K.</td>
+                <td class="td-muted">Dec 5, 2024</td>
+                <td class="td-mono">890 KB</td>
+                <td><button class="btn btn-ghost btn-sm">⬇ Download</button></td>
+              </tr>
+              <tr>
+                <td class="td-primary">Monthly Expense Analysis</td>
+                <td class="td-muted">PDF</td>
+                <td class="td-muted hide-mobile">Nov 2024</td>
+                <td class="td-muted hide-mobile">James R.</td>
+                <td class="td-muted">Dec 2, 2024</td>
+                <td class="td-mono">1.1 MB</td>
+                <td><button class="btn btn-ghost btn-sm">⬇ Download</button></td>
+              </tr>
+              <tr>
+                <td class="td-primary">Client Revenue — Q3</td>
+                <td class="td-muted">PDF</td>
+                <td class="td-muted hide-mobile">Jul–Sep 2024</td>
+                <td class="td-muted hide-mobile">Alex M.</td>
+                <td class="td-muted">Oct 15, 2024</td>
+                <td class="td-mono">3.2 MB</td>
+                <td><button class="btn btn-ghost btn-sm">⬇ Download</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<script src="../js/main.js"></script>
+<script>buildNav('../');</script>
+</body>
+</html>
